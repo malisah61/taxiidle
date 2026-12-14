@@ -36,7 +36,7 @@ namespace TaxiEmpire.Core
         public readonly Dictionary<int, int> LocalIndex = new Dictionary<int, int>();
         public int Phase;
         public float PhaseTime;
-        public float Green0 = 13f, Green1 = 13f;
+        public float Green0 = 11f, Green1 = 11f;
         public const float Yellow = 2.5f, AllRed = 1.5f;
         public readonly List<int> ResConn = new List<int>(8);
         public readonly List<int> ResVeh = new List<int>(8);

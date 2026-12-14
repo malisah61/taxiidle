@@ -22,7 +22,7 @@ namespace TaxiEmpire.Core
                 {
                     int d = Math.Min(districtCount - 1, x * districtCount / cols);
                     bool interior = x > 0 && y > 0 && x < cols - 1 && y < rows - 1;
-                    var flags = signals && interior && (x + y) % 2 == 0 ? NodeFlags.Signal : NodeFlags.None;
+                    var flags = signals && interior && (x + y) % 4 == 0 ? NodeFlags.Signal : NodeFlags.None;
                     nodes.Add(new MapNode { Pos = new Vec2(x * spacing, y * spacing), District = (byte)d, Flags = flags });
                 }
             // havalimanı çıkışı: sağ alt köşeden dışarı uzanan yol

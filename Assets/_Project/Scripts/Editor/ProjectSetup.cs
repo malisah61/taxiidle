@@ -43,6 +43,19 @@ namespace TaxiEmpire.EditorTools
             Debug.Log("[TaxiEmpire] Proje hazır: " + ScenePath);
         }
 
+        /// <summary>
+        /// CI hazırlık adımı (ayrı bir Unity oturumu): ayarları (girdi sistemi dahil) diske yazar. Girdi ayarı değişince
+        /// betikler farklı tanımlarla derlendiği için build aynı oturumda yapılamaz ("script class layout" hatası);
+        /// bu yüzden build ikinci bir Unity çalıştırmasında yapılır.
+        /// </summary>
+        public static void CiPrepare()
+        {
+            EnsureAll();
+            AssetDatabase.SaveAssets();
+            EditorApplication.ExecuteMenuItem("File/Save Project");
+            Debug.Log("[TaxiEmpire] CI hazırlığı tamam (activeInputHandler=Both, URP atandı)");
+        }
+
         /// <summary>URP varlığını (yoksa) oluşturur, mobil için ayarlar ve Graphics/Quality ayarlarına atar.</summary>
         public static UniversalRenderPipelineAsset EnsureRenderPipeline()
         {
