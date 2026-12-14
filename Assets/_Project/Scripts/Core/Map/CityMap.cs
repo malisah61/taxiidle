@@ -244,6 +244,9 @@ namespace TaxiEmpire.Core
             for (int i = 0; i < ac; i++) AirportExits[i] = new AirportExit { Node = br.ReadInt32(), Key = ReadString(br) };
         }
 
+        /// <summary>Koddan kurulan haritalar için (CityMapBuilder): düğüm-yol bağlantılarını hazırlar.</summary>
+        public void FinishBuild() => Finish();
+
         private void Finish()
         {
             var lists = new List<int>[Nodes.Length];

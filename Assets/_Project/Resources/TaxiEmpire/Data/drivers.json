@@ -1,0 +1,29 @@
+{
+  "classes": [
+    {"id": "beginner", "name": {"tr": "Acemi", "en": "Beginner"}, "statMin": 0.15, "statMax": 0.38, "salaryMult": 1.0, "maxLevel": 10, "unlockLevel": 1},
+    {"id": "regular", "name": {"tr": "Deneyimli", "en": "Regular"}, "statMin": 0.30, "statMax": 0.52, "salaryMult": 1.7, "maxLevel": 20, "unlockLevel": 2},
+    {"id": "professional", "name": {"tr": "Profesyonel", "en": "Professional"}, "statMin": 0.45, "statMax": 0.70, "salaryMult": 2.8, "maxLevel": 30, "unlockLevel": 3},
+    {"id": "expert", "name": {"tr": "Uzman", "en": "Expert"}, "statMin": 0.62, "statMax": 0.86, "salaryMult": 4.5, "maxLevel": 40, "unlockLevel": 4},
+    {"id": "vip", "name": {"tr": "VIP Uzmanı", "en": "VIP Specialist"}, "statMin": 0.75, "statMax": 0.96, "salaryMult": 7.5, "maxLevel": 50, "unlockLevel": 5}
+  ],
+  "specializations": [
+    {"id": "none", "name": {"tr": "Genel", "en": "General"}, "desc": {"tr": "Her yolcuya hizmet", "en": "Serves everyone"}},
+    {"id": "airport", "name": {"tr": "Havalimanı", "en": "Airport"}, "desc": {"tr": "Havalimanı yolculuklarında ücret +%20", "en": "+20% fare on airport trips"}},
+    {"id": "vip", "name": {"tr": "VIP", "en": "VIP"}, "desc": {"tr": "VIP ve iş yolcularında ücret +%25", "en": "+25% fare on VIP and business riders"}},
+    {"id": "tourist", "name": {"tr": "Turist Rehberi", "en": "Tour Guide"}, "desc": {"tr": "Turist bahşişi +%30", "en": "+30% tourist tips"}},
+    {"id": "business", "name": {"tr": "İş Dünyası", "en": "Business"}, "desc": {"tr": "İş ve kurumsal yolcularda ücret +%15", "en": "+15% fare on business & corporate"}},
+    {"id": "night", "name": {"tr": "Gece Kuşu", "en": "Night Owl"}, "desc": {"tr": "Gece ücretleri +%20", "en": "+20% fares at night"}}
+  ],
+  "abilities": [
+    {"id": "shortcut", "level": 5, "name": {"tr": "Kestirmeci", "en": "Shortcut Master"}, "desc": {"tr": "Hız +%6", "en": "Speed +6%"}, "stat": "speed", "value": 0.06},
+    {"id": "smile", "level": 10, "name": {"tr": "Güler Yüz", "en": "Charmer"}, "desc": {"tr": "Bahşiş +%15", "en": "Tips +15%"}, "stat": "tips", "value": 0.15},
+    {"id": "eco", "level": 15, "name": {"tr": "Ekonomik Sürüş", "en": "Eco Driver"}, "desc": {"tr": "Yakıt -%12", "en": "Fuel -12%"}, "stat": "fuel", "value": 0.12},
+    {"id": "careful", "level": 20, "name": {"tr": "Dikkatli", "en": "Careful"}, "desc": {"tr": "Arıza -%40", "en": "Breakdowns -40%"}, "stat": "reliability", "value": 0.4},
+    {"id": "legend", "level": 30, "name": {"tr": "Efsane Şoför", "en": "Legend"}, "desc": {"tr": "Tüm ücretler +%10", "en": "All fares +10%"}, "stat": "fare", "value": 0.10}
+  ],
+  "names": {
+    "male": ["Ahmet", "Mehmet", "Mustafa", "Ali", "Hüseyin", "Hasan", "İbrahim", "İsmail", "Osman", "Yusuf", "Murat", "Ömer", "Ramazan", "Halil", "Süleyman", "Abdullah", "Mahmut", "Recep", "Salih", "Fatih", "Kemal", "Emre", "Burak", "Serkan", "Cem", "Oğuz", "Volkan", "Selim", "Kaan", "Tuncay", "Erkan", "Levent", "Cengiz", "Barış", "Engin", "Kadir"],
+    "female": ["Ayşe", "Fatma", "Emine", "Hatice", "Zeynep", "Elif", "Meryem", "Şerife", "Zehra", "Sultan", "Hanife", "Merve", "Özlem", "Esra", "Derya", "Gül", "Selin", "Burcu", "Deniz", "Ece", "Aslı", "Pınar", "Sevgi", "Yasemin", "Nur", "Ebru", "Seda", "Gizem"],
+    "last": ["Yılmaz", "Kaya", "Demir", "Şahin", "Çelik", "Yıldız", "Yıldırım", "Öztürk", "Aydın", "Özdemir", "Arslan", "Doğan", "Kılıç", "Aslan", "Çetin", "Kara", "Koç", "Kurt", "Özkan", "Şimşek", "Polat", "Korkmaz", "Erdem", "Güneş", "Aksoy", "Tekin", "Ateş", "Bulut", "Keskin", "Ünal", "Uçar", "Taş"]
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "missions": [
+    {"id": "d_trips", "kind": "daily", "name": {"tr": "{0} yolculuk tamamla", "en": "Complete {0} rides"}, "condition": "trips", "target": 30, "targetPerFleet": 12, "rewardCash": 6, "rewardRp": 15},
+    {"id": "d_tourist", "kind": "daily", "name": {"tr": "{0} turist taşı", "en": "Carry {0} tourists"}, "condition": "trips_type", "param": "tourist", "target": 6, "targetPerFleet": 1.5, "rewardCash": 5, "rewardRp": 10},
+    {"id": "d_business", "kind": "daily", "name": {"tr": "{0} iş insanı taşı", "en": "Carry {0} business riders"}, "condition": "trips_type", "param": "business", "target": 5, "targetPerFleet": 1.2, "rewardCash": 5, "rewardRp": 10},
+    {"id": "d_earn", "kind": "daily", "name": {"tr": "{0} ciro yap", "en": "Earn {0} in fares"}, "condition": "earn", "target": 0, "targetPerFleet": 0, "rewardCash": 4, "rewardRp": 12},
+    {"id": "d_upgrade", "kind": "daily", "name": {"tr": "{0} yükseltme yap", "en": "Buy {0} upgrades"}, "condition": "upgrades", "target": 3, "rewardCash": 5, "rewardRp": 8},
+    {"id": "d_happy", "kind": "daily", "name": {"tr": "{0} mutlu yolcu", "en": "{0} happy passengers"}, "condition": "happy_trips", "target": 20, "targetPerFleet": 6, "rewardCash": 6, "rewardRp": 12, "rewardReputation": 1},
+    {"id": "d_night", "kind": "daily", "name": {"tr": "Gece {0} yolculuk", "en": "{0} night rides"}, "condition": "night_trips", "target": 12, "targetPerFleet": 4, "rewardCash": 6, "rewardRp": 10},
+    {"id": "d_airport", "kind": "daily", "name": {"tr": "{0} havalimanı yolculuğu", "en": "{0} airport rides"}, "condition": "trips_type", "param": "airport", "target": 3, "targetPerFleet": 0.8, "rewardCash": 8, "rewardRp": 15, "minLevel": 2},
+    {"id": "w_trips", "kind": "weekly", "name": {"tr": "Bu hafta {0} yolculuk", "en": "{0} rides this week"}, "condition": "trips", "target": 400, "targetPerFleet": 120, "rewardCash": 40, "rewardRp": 120, "rewardTokens": 5},
+    {"id": "w_vip", "kind": "weekly", "name": {"tr": "Bu hafta {0} VIP yolcu", "en": "{0} VIP riders this week"}, "condition": "trips_type", "param": "vip", "target": 10, "targetPerFleet": 1, "rewardCash": 30, "rewardRp": 80, "rewardTokens": 4, "minLevel": 3},
+    {"id": "w_research", "kind": "weekly", "name": {"tr": "{0} araştırma tamamla", "en": "Complete {0} research"}, "condition": "research", "target": 3, "rewardCash": 30, "rewardRp": 60, "rewardTokens": 4},
+    {"id": "w_hire", "kind": "weekly", "name": {"tr": "{0} şoför işe al", "en": "Hire {0} drivers"}, "condition": "hire", "target": 3, "rewardCash": 25, "rewardRp": 40, "rewardTokens": 3}
+  ],
+  "contracts": [
+    {"id": "c_airport", "name": {"tr": "Havalimanı Anlaşması", "en": "Airport Contract"}, "desc": {"tr": "Havalimanı ile transfer anlaşması: süre dolmadan yolculukları tamamla, kalıcı havalimanı talebi kazan.", "en": "Transfer deal with the airport: finish the rides in time to earn permanent airport demand."},
+     "passengerType": "airport", "trips": 8, "minutes": 10, "rewardMinutes": 12, "bonusStat": "airport_demand", "bonusValue": 0.15, "minLevel": 2},
+    {"id": "c_corporate", "name": {"tr": "Plaza Kurumsal Sözleşmesi", "en": "Office Tower Contract"}, "desc": {"tr": "Şirket çalışanlarını taşı; kurumsal yolcu talebi artar.", "en": "Carry company staff; corporate demand rises."},
+     "passengerType": "corporate", "trips": 10, "minutes": 12, "rewardMinutes": 14, "bonusStat": "corporate_demand", "bonusValue": 0.20, "minLevel": 3},
+    {"id": "c_hotel", "name": {"tr": "Otel Ortaklığı", "en": "Hotel Partnership"}, "desc": {"tr": "Otel misafirlerini gezdir; turist talebi artar.", "en": "Show hotel guests around; tourist demand rises."},
+     "passengerType": "tourist", "trips": 12, "minutes": 12, "rewardMinutes": 12, "bonusStat": "tourist_demand", "bonusValue": 0.15, "minLevel": 2},
+    {"id": "c_vip", "name": {"tr": "VIP Transfer", "en": "VIP Transport"}, "desc": {"tr": "Lüks araç ve VIP uzmanı gerekir. Ödül yüksek.", "en": "Needs a luxury car and a VIP specialist. Big reward."},
+     "passengerType": "vip", "trips": 6, "minutes": 12, "rewardMinutes": 25, "bonusStat": "vip_demand", "bonusValue": 0.20, "minLevel": 4, "requiresVehicleClass": "premium", "requiresDriverSpec": "vip"},
+    {"id": "c_hospital", "name": {"tr": "Hastane Acil Hattı", "en": "Hospital Hotline"}, "desc": {"tr": "Acil yolcuları hızla ulaştır; itibar kazan.", "en": "Rush emergency riders; gain reputation."},
+     "passengerType": "emergency", "trips": 5, "minutes": 10, "rewardMinutes": 10, "bonusStat": "reputation_gain", "bonusValue": 0.10, "minLevel": 2}
+  ],
+  "events": [
+    {"id": "e_derby", "name": {"tr": "Derbi Günü", "en": "Derby Day"}, "desc": {"tr": "Stadyum çevresinde talep patladı!", "en": "Demand is exploding around the stadium!"}, "district": "besiktas", "demandMult": 2.2, "seconds": 200, "minLevel": 3},
+    {"id": "e_concert", "name": {"tr": "Kadıköy'de Konser", "en": "Concert in Kadıköy"}, "desc": {"tr": "Konser çıkışı herkes taksi arıyor.", "en": "Everyone wants a taxi after the show."}, "district": "kadikoy", "demandMult": 1.9, "seconds": 180, "minLevel": 1},
+    {"id": "e_cruise", "name": {"tr": "Kruvaziyer Gemisi", "en": "Cruise Ship"}, "desc": {"tr": "Turistler şehre indi!", "en": "Tourists have landed!"}, "passengerType": "tourist", "demandMult": 2.5, "seconds": 200, "minLevel": 1},
+    {"id": "e_rain", "name": {"tr": "Sağanak Yağmur", "en": "Downpour"}, "desc": {"tr": "Yağmurda herkes taksiye biner.", "en": "When it rains, everyone takes a taxi."}, "demandMult": 1.5, "seconds": 220, "minLevel": 1, "rain": true},
+    {"id": "e_airport_rush", "name": {"tr": "Havalimanı Yoğunluğu", "en": "Airport Rush"}, "desc": {"tr": "Bayram öncesi havalimanı yoğun.", "en": "Holiday travel peak at the airport."}, "passengerType": "airport", "demandMult": 2.4, "seconds": 200, "minLevel": 2},
+    {"id": "e_fair", "name": {"tr": "İş Fuarı", "en": "Trade Fair"}, "desc": {"tr": "Plazalarda iş insanları taksi bekliyor.", "en": "Business people are waiting at the towers."}, "district": "sisli", "passengerType": "business", "demandMult": 2.3, "seconds": 200, "minLevel": 4}
+  ]
+}

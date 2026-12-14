@@ -1,0 +1,37 @@
+{
+  "levels": [
+    {"level": 1, "name": {"tr": "Girişim Taksi", "en": "Startup Taxi"}, "threshold": 0, "fleetCap": 5, "driverCap": 8, "rewardTokens": 0},
+    {"level": 2, "name": {"tr": "Yerel Taksi Şirketi", "en": "Local Taxi Company"}, "threshold": 25000, "fleetCap": 10, "driverCap": 16, "rewardTokens": 5},
+    {"level": 3, "name": {"tr": "Bölgesel Taksi Şirketi", "en": "Regional Taxi Company"}, "threshold": 400000, "fleetCap": 18, "driverCap": 28, "rewardTokens": 10},
+    {"level": 4, "name": {"tr": "Metropol Taksi Şirketi", "en": "Metropolitan Taxi Company"}, "threshold": 6000000, "fleetCap": 28, "driverCap": 44, "rewardTokens": 15},
+    {"level": 5, "name": {"tr": "Ulusal Taksi Şirketi", "en": "National Taxi Company"}, "threshold": 90000000, "fleetCap": 40, "driverCap": 64, "rewardTokens": 25},
+    {"level": 6, "name": {"tr": "Uluslararası Taksi Şirketi", "en": "International Taxi Company"}, "threshold": 1400000000, "fleetCap": 55, "driverCap": 88, "rewardTokens": 40},
+    {"level": 7, "name": {"tr": "Küresel Taksi İmparatorluğu", "en": "Global Taxi Empire"}, "threshold": 25000000000, "fleetCap": 70, "driverCap": 112, "rewardTokens": 60}
+  ],
+  "prestige": [
+    {"id": "p_demand", "name": {"tr": "Küresel Talep", "en": "Global Demand"}, "desc": {"tr": "Talep +%10 / seviye", "en": "Demand +10% / level"}, "stat": "demand", "perLevel": 0.10, "maxLevel": 20, "baseCost": 1, "costGrowth": 1.35},
+    {"id": "p_revenue", "name": {"tr": "Gelir Uzmanlığı", "en": "Revenue Mastery"}, "desc": {"tr": "Ücretler +%10 / seviye", "en": "Fares +10% / level"}, "stat": "fare", "perLevel": 0.10, "maxLevel": 25, "baseCost": 1, "costGrowth": 1.35},
+    {"id": "p_costs", "name": {"tr": "Yalın İşletme", "en": "Lean Operations"}, "desc": {"tr": "İşletme giderleri -%5 / seviye", "en": "Operating costs -5% / level"}, "stat": "costs", "perLevel": -0.05, "maxLevel": 10, "baseCost": 2, "costGrowth": 1.5},
+    {"id": "p_driver", "name": {"tr": "Şoför Akademisi", "en": "Driver Academy"}, "desc": {"tr": "Şoför verimi ve tecrübe +%8 / seviye", "en": "Driver efficiency & XP +8% / level"}, "stat": "driver", "perLevel": 0.08, "maxLevel": 15, "baseCost": 1, "costGrowth": 1.4},
+    {"id": "p_start", "name": {"tr": "Hazır Filo", "en": "Starter Fleet"}, "desc": {"tr": "Yeniden başlarken +1 taksi ve şoför", "en": "+1 taxi and driver on restart"}, "stat": "start_vehicles", "perLevel": 1, "maxLevel": 5, "baseCost": 3, "costGrowth": 1.8},
+    {"id": "p_research", "name": {"tr": "Ar-Ge Merkezi", "en": "R&D Centre"}, "desc": {"tr": "Araştırma hızı +%15 / seviye", "en": "Research speed +15% / level"}, "stat": "research_speed", "perLevel": 0.15, "maxLevel": 10, "baseCost": 2, "costGrowth": 1.45},
+    {"id": "p_tech", "name": {"tr": "Teknoloji Mirası", "en": "Tech Legacy"}, "desc": {"tr": "Başlangıç parası ×10 / seviye", "en": "Starting cash ×10 / level"}, "stat": "start_cash", "perLevel": 1, "maxLevel": 5, "baseCost": 4, "costGrowth": 2.0}
+  ],
+  "achievements": [
+    {"id": "a_first_trip", "name": {"tr": "İlk Yolculuk", "en": "First Ride"}, "desc": {"tr": "İlk yolcunu taşı", "en": "Carry your first passenger"}, "condition": "trips", "target": 1, "rewardTokens": 2},
+    {"id": "a_trips_100", "name": {"tr": "Yüz Yolculuk", "en": "Hundred Rides"}, "desc": {"tr": "100 yolculuk", "en": "100 rides"}, "condition": "trips", "target": 100, "rewardTokens": 3},
+    {"id": "a_trips_1000", "name": {"tr": "Bin Yolculuk", "en": "Thousand Rides"}, "desc": {"tr": "1.000 yolculuk", "en": "1,000 rides"}, "condition": "trips", "target": 1000, "rewardTokens": 6},
+    {"id": "a_trips_10000", "name": {"tr": "On Bin Yolculuk", "en": "Ten Thousand Rides"}, "desc": {"tr": "10.000 yolculuk", "en": "10,000 rides"}, "condition": "trips", "target": 10000, "rewardTokens": 12},
+    {"id": "a_fleet_5", "name": {"tr": "Küçük Filo", "en": "Small Fleet"}, "desc": {"tr": "5 araçlık filo", "en": "Own 5 vehicles"}, "condition": "fleet", "target": 5, "rewardTokens": 3},
+    {"id": "a_fleet_20", "name": {"tr": "Büyük Filo", "en": "Big Fleet"}, "desc": {"tr": "20 araçlık filo", "en": "Own 20 vehicles"}, "condition": "fleet", "target": 20, "rewardTokens": 8},
+    {"id": "a_million", "name": {"tr": "İlk Milyon", "en": "First Million"}, "desc": {"tr": "Toplam 1 milyon kazan", "en": "Earn 1 million in total"}, "condition": "earned", "target": 1000000, "rewardTokens": 8},
+    {"id": "a_billion", "name": {"tr": "Milyarder", "en": "Billionaire"}, "desc": {"tr": "Toplam 1 milyar kazan", "en": "Earn 1 billion in total"}, "condition": "earned", "target": 1000000000, "rewardTokens": 20},
+    {"id": "a_all_districts", "name": {"tr": "Tüm İstanbul", "en": "All of Istanbul"}, "desc": {"tr": "Tüm ilçeleri aç", "en": "Unlock every district"}, "condition": "districts", "target": 5, "rewardTokens": 15},
+    {"id": "a_vip", "name": {"tr": "Kırmızı Halı", "en": "Red Carpet"}, "desc": {"tr": "İlk VIP yolcunu taşı", "en": "Carry your first VIP"}, "condition": "trips_type", "param": "vip", "target": 1, "rewardTokens": 4},
+    {"id": "a_airport_50", "name": {"tr": "Havalimanı Ekspresi", "en": "Airport Express"}, "desc": {"tr": "50 havalimanı yolculuğu", "en": "50 airport rides"}, "condition": "trips_type", "param": "airport", "target": 50, "rewardTokens": 6},
+    {"id": "a_ev_5", "name": {"tr": "Yeşil Filo", "en": "Green Fleet"}, "desc": {"tr": "5 elektrikli araç", "en": "Own 5 electric vehicles"}, "condition": "electric", "target": 5, "rewardTokens": 6},
+    {"id": "a_night_200", "name": {"tr": "Gece Kuşları", "en": "Night Owls"}, "desc": {"tr": "Gece 200 yolculuk", "en": "200 night rides"}, "condition": "night_trips", "target": 200, "rewardTokens": 5},
+    {"id": "a_research_10", "name": {"tr": "Ar-Ge Tutkunu", "en": "R&D Enthusiast"}, "desc": {"tr": "10 araştırma tamamla", "en": "Complete 10 research projects"}, "condition": "research", "target": 10, "rewardTokens": 6},
+    {"id": "a_prestige_1", "name": {"tr": "Dünyaya Açılış", "en": "Going Global"}, "desc": {"tr": "İlk küresel genişleme", "en": "First Global Expansion"}, "condition": "prestige", "target": 1, "rewardTokens": 20}
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "items": [
+    {"id": "engine", "name": {"tr": "Motor", "en": "Engine"}, "desc": {"tr": "Azami hız +%5 / seviye", "en": "Top speed +5% / level"}, "stat": "speed", "perLevel": 0.05, "costFactor": 0.22, "maxLevel": 10, "fuelOnly": false},
+    {"id": "battery", "name": {"tr": "Batarya / Depo", "en": "Battery / Tank"}, "desc": {"tr": "Yakıt/şarj tüketimi -%6, menzil artar", "en": "Fuel/charge use -6%, longer range"}, "stat": "range", "perLevel": 0.06, "costFactor": 0.18, "maxLevel": 10},
+    {"id": "tires", "name": {"tr": "Lastikler", "en": "Tires"}, "desc": {"tr": "Virajda hız +%4, arıza -%3", "en": "Cornering +4%, breakdowns -3%"}, "stat": "handling", "perLevel": 0.04, "costFactor": 0.15, "maxLevel": 10},
+    {"id": "suspension", "name": {"tr": "Süspansiyon", "en": "Suspension"}, "desc": {"tr": "Konfor +0,03 / seviye", "en": "Comfort +0.03 / level"}, "stat": "comfort", "perLevel": 0.03, "costFactor": 0.17, "maxLevel": 10},
+    {"id": "comfort", "name": {"tr": "Kabin Konforu", "en": "Cabin Comfort"}, "desc": {"tr": "Konfor +0,04, bahşiş +%4", "en": "Comfort +0.04, tips +4%"}, "stat": "comfort_tip", "perLevel": 0.04, "costFactor": 0.2, "maxLevel": 10},
+    {"id": "navigation", "name": {"tr": "Navigasyon", "en": "Navigation"}, "desc": {"tr": "Rota verimi +%3, çağrı menzili +%8", "en": "Route efficiency +3%, dispatch range +8%"}, "stat": "navigation", "perLevel": 0.03, "costFactor": 0.16, "maxLevel": 10},
+    {"id": "capacity", "name": {"tr": "Yolcu Kapasitesi", "en": "Passenger Capacity"}, "desc": {"tr": "Grup yolculuklarında ücret +%6", "en": "Group fares +6%"}, "stat": "group", "perLevel": 0.06, "costFactor": 0.24, "maxLevel": 10},
+    {"id": "autopilot", "name": {"tr": "Otonom Sürüş", "en": "Autonomous Driving"}, "desc": {"tr": "Otonom verim +%6; şoförlü araçta güvenlik +%4", "en": "Autonomy +6%; safety +4% with a driver"}, "stat": "autonomy", "perLevel": 0.05, "costFactor": 0.3, "maxLevel": 10},
+    {"id": "efficiency", "name": {"tr": "Yakıt Verimi", "en": "Fuel Efficiency"}, "desc": {"tr": "Enerji maliyeti -%6 / seviye", "en": "Energy cost -6% / level"}, "stat": "fuel", "perLevel": 0.06, "costFactor": 0.18, "maxLevel": 10}
+  ]
+}

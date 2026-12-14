@@ -1,0 +1,11 @@
+{
+  "items": [
+    {"id": "regular", "name": {"tr": "Normal", "en": "Regular"}, "fareMult": 1.0, "tipRate": 0.05, "patience": 70, "comfortWeight": 0.5, "color": "F5D04A", "preferred": [], "required": []},
+    {"id": "tourist", "name": {"tr": "Turist", "en": "Tourist"}, "fareMult": 1.25, "tipRate": 0.12, "patience": 85, "comfortWeight": 1.0, "color": "4FC3F7", "preferred": ["sedan", "premium", "suv", "minivan", "luxury"], "required": []},
+    {"id": "business", "name": {"tr": "İş İnsanı", "en": "Business"}, "fareMult": 1.4, "tipRate": 0.07, "patience": 45, "comfortWeight": 1.2, "color": "90A4AE", "preferred": ["premium", "electric", "luxury", "limo", "autonomous"], "required": []},
+    {"id": "vip", "name": {"tr": "VIP", "en": "VIP"}, "fareMult": 3.0, "tipRate": 0.15, "patience": 55, "comfortWeight": 2.0, "color": "CE93D8", "preferred": ["luxury", "limo"], "required": ["premium", "luxury", "limo", "autonomous"], "reputationWeight": 2.0},
+    {"id": "airport", "name": {"tr": "Havalimanı", "en": "Airport"}, "fareMult": 1.2, "tipRate": 0.08, "patience": 80, "comfortWeight": 0.8, "color": "81C784", "preferred": ["suv", "minivan", "premium"], "required": []},
+    {"id": "emergency", "name": {"tr": "Acil", "en": "Emergency"}, "fareMult": 1.8, "tipRate": 0.04, "patience": 28, "comfortWeight": 0.2, "color": "EF5350", "preferred": [], "required": [], "reputationWeight": 2.5},
+    {"id": "corporate", "name": {"tr": "Kurumsal", "en": "Corporate"}, "fareMult": 1.6, "tipRate": 0.05, "patience": 60, "comfortWeight": 1.0, "color": "FFB74D", "preferred": ["sedan", "premium", "electric", "luxury"], "required": []}
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "items": [
+    {"id": "istanbul", "name": {"tr": "İstanbul", "en": "Istanbul"}, "available": true, "requiredPrestige": 0, "mapFile": "city_istanbul", "fareMult": 1.0, "currency": "₺",
+     "desc": {"tr": "İki kıtanın buluştuğu şehir. Harita stilize ve kurgusaldır; gerçek coğrafyayı birebir yansıtmaz.", "en": "Where two continents meet. The map is stylised and fictional, not geographically accurate."},
+     "districts": [
+       {"id": "kadikoy", "name": {"tr": "Kadıköy", "en": "Kadıköy"}, "desc": {"tr": "Canlı çarşı, iskele ve gece hayatı.", "en": "Lively market, ferry pier and nightlife."},
+        "population": 1.0, "demand": 1.0, "traffic": 0.75, "business": 0.5, "tourism": 0.5, "nightlife": 0.9, "unlockCost": 0, "revenueMult": 1.0, "requiredLevel": 1, "ambientCars": 26, "pedestrians": 150},
+       {"id": "uskudar", "name": {"tr": "Üsküdar", "en": "Üsküdar"}, "desc": {"tr": "Tarihi camiler, Kız Kulesi ve sahil.", "en": "Historic mosques, Maiden's Tower and the shore."},
+        "population": 0.95, "demand": 0.95, "traffic": 0.65, "business": 0.35, "tourism": 0.6, "nightlife": 0.4, "unlockCost": 35000, "revenueMult": 1.15, "requiredLevel": 2, "ambientCars": 24, "pedestrians": 130},
+       {"id": "besiktas", "name": {"tr": "Beşiktaş", "en": "Beşiktaş"}, "desc": {"tr": "Saray, stadyum, öğrenciler ve köprü.", "en": "Palace, stadium, students and the bridge."},
+        "population": 0.9, "demand": 1.15, "traffic": 0.85, "business": 0.7, "tourism": 0.65, "nightlife": 0.8, "unlockCost": 450000, "revenueMult": 1.4, "requiredLevel": 3, "ambientCars": 26, "pedestrians": 140},
+       {"id": "sisli", "name": {"tr": "Şişli", "en": "Şişli"}, "desc": {"tr": "Gökdelenler, plazalar, AVM'ler.", "en": "Skyscrapers, office towers, malls."},
+        "population": 1.0, "demand": 1.3, "traffic": 0.95, "business": 1.0, "tourism": 0.35, "nightlife": 0.6, "unlockCost": 6000000, "revenueMult": 1.8, "requiredLevel": 4, "ambientCars": 28, "pedestrians": 140},
+       {"id": "fatih", "name": {"tr": "Fatih", "en": "Fatih"}, "desc": {"tr": "Tarihi yarımada: camiler, kapalı çarşı, turistler.", "en": "Historic peninsula: mosques, grand bazaar, tourists."},
+        "population": 0.85, "demand": 1.4, "traffic": 0.9, "business": 0.55, "tourism": 1.0, "nightlife": 0.5, "unlockCost": 80000000, "revenueMult": 2.4, "requiredLevel": 5, "ambientCars": 24, "pedestrians": 160}
+     ]},
+    {"id": "london", "name": {"tr": "Londra", "en": "London"}, "available": false, "requiredPrestige": 1, "fareMult": 2.5, "currency": "£",
+     "desc": {"tr": "Siyah taksiler, sol şerit trafiği, yüksek ücretler.", "en": "Black cabs, left-hand traffic, high fares."}, "highlights": ["Thames", "Black cabs", "Airport: Heathrow"]},
+    {"id": "tokyo", "name": {"tr": "Tokyo", "en": "Tokyo"}, "available": false, "requiredPrestige": 2, "fareMult": 3.2, "currency": "¥",
+     "desc": {"tr": "Yoğun nüfus, kusursuz hizmet beklentisi.", "en": "Dense crowds, perfect service expected."}, "highlights": ["Shibuya", "Shinjuku"]},
+    {"id": "newyork", "name": {"tr": "New York", "en": "New York"}, "available": false, "requiredPrestige": 3, "fareMult": 4.0, "currency": "$",
+     "desc": {"tr": "Sarı taksilerin anavatanı, dev trafik.", "en": "Home of the yellow cab, massive traffic."}, "highlights": ["Manhattan", "JFK"]},
+    {"id": "dubai", "name": {"tr": "Dubai", "en": "Dubai"}, "available": false, "requiredPrestige": 4, "fareMult": 5.0, "currency": "AED",
+     "desc": {"tr": "Lüks araçlar ve VIP yolcular.", "en": "Luxury cars and VIP riders."}, "highlights": ["Marina", "DXB"]},
+    {"id": "paris", "name": {"tr": "Paris", "en": "Paris"}, "available": false, "requiredPrestige": 5, "fareMult": 6.0, "currency": "€",
+     "desc": {"tr": "Turistler ve dar sokaklar.", "en": "Tourists and narrow streets."}, "highlights": ["Seine", "CDG"]},
+    {"id": "berlin", "name": {"tr": "Berlin", "en": "Berlin"}, "available": false, "requiredPrestige": 6, "fareMult": 7.0, "currency": "€",
+     "desc": {"tr": "Elektrikli filolar için teşvikler.", "en": "Incentives for electric fleets."}, "highlights": ["Mitte", "BER"]}
+  ]
+}
