@@ -1,0 +1,78 @@
+# Unity tarafından üretilen klasörler
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+/Assets/Plugins/Editor/JetBrains*
+/Assets/AssetStoreTools*
+
+# Bu proje kod-öncelikli: sahne/prefab yok, her şey Resources + koddan kurulur.
+# .meta dosyalarını Unity her açılışta üretir; içe aktarma ayarlarını Editor/ProjectSetup.cs uygular.
+/Assets/**/*.meta
+/Assets/*.meta
+/Packages/packages-lock.json
+
+# Unity'nin ilk açılışta ürettiği ayar ve sahne dosyaları (ProjectSetup yeniden üretir)
+/Assets/_Project/Scenes/
+/Assets/_Project/Settings/
+/Assets/_Project/Resources/TaxiEmpire/Settings/
+/Assets/Settings/
+/Assets/UniversalRenderPipelineGlobalSettings.asset
+/Assets/InputSystem_Actions.inputactions
+/ProjectSettings/*
+!/ProjectSettings/ProjectVersion.txt
+
+# IDE / derleyici
+.vs/
+.vscode/
+.idea/
+.gradle/
+ExportedObj/
+.consulo/
+*.csproj
+*.unityproj
+*.sln
+*.suo
+*.tmp
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+
+# CI test projesi bu kuraldan muaf
+!/ci/CoreTests/CoreTests.csproj
+/ci/CoreTests/bin/
+/ci/CoreTests/obj/
+/ci/TestResults/
+
+# Build çıktıları ve imza anahtarları
+*.apk
+*.aab
+*.unitypackage
+*.keystore
+*.jks
+crashlytics-buildid.txt
+sysinfo.txt
+.DS_Store
+Thumbs.db
+
+# Unity lisans dosyaları asla depoya girmez
+*.ulf
+*.alf
+
+# Python / araç çıktıları
+__pycache__/
+*.pyc
+/Tools/baker/out/
+/Tools/baker/preview/
+/Tools/audio/raw/

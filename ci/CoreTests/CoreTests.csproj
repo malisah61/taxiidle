@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Unity lisansı gerektirmeden saf oyun mantığını (Assets/_Project/Scripts/Core) derler ve
+    Assets/_Project/Tests/Core testlerini koşar. LangVersion 9 = Unity 6'nın C# sürümü.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <IsPackable>false</IsPackable>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <NoWarn>CS0162;CS0649;CS0414</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../Assets/_Project/Scripts/Core/**/*.cs" />
+    <Compile Include="../../Assets/_Project/Tests/Core/**/*.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="../../Assets/_Project/Resources/TaxiEmpire/Data/**/*.*" LinkBase="Data" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../Assets/_Project/Resources/TaxiEmpire/Meshes/city_*.bytes" LinkBase="Meshes" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
+    <PackageReference Include="NUnit" Version="3.14.0" />
+    <PackageReference Include="NUnit3TestAdapter" Version="4.6.0" />
+  </ItemGroup>
+</Project>

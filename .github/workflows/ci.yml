@@ -1,0 +1,244 @@
+name: CI
+
+# Her push'ta:
+#  1) Saf oyun mantığı (Core) derlenir ve testleri koşar (Unity lisansı GEREKMEZ).
+#  2) Proje bütünlüğü (.meta / GUID / dosya-sınıf adı) ve veri dosyaları kontrol edilir (Unity gerekmez).
+#  3) Unity lisans secret'ları tanımlıysa: Unity EditMode + PlayMode duman testi (ekran görüntüleri
+#     "ci-ekran" dalına) ve Android APK build. APK hem Actions artifact'ı hem de "son-surum" Release'i olur.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      aab:
+        description: "Google Play için AAB de üret"
+        type: boolean
+        default: false
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  core-tests:
+    name: Oyun mantığı testleri (lisanssız)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Derle ve test et
+        run: dotnet test ci/CoreTests/CoreTests.csproj --logger "console;verbosity=normal" --logger "trx;LogFileName=core.trx" --results-directory ci/TestResults
+      - name: Test sonuçlarını sakla
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: core-test-results
+          path: ci/TestResults
+
+  project-check:
+    name: Unity proje bütünlüğü
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: .meta / GUID / sınıf adı kontrolü
+        run: python3 .claude/skills/unity-csharp-scripting/scripts/check_unity_project.py . --max-issues 0
+      - name: Veri ve kaynak dosyaları kontrolü
+        run: python3 -I Tools/ci/check_data.py .
+
+  license:
+    name: Unity lisansı var mı?
+    runs-on: ubuntu-latest
+    outputs:
+      available: ${{ steps.check.outputs.available }}
+    steps:
+      - id: check
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        run: |
+          if { [ -n "$UNITY_LICENSE" ] || [ -n "$UNITY_SERIAL" ]; } && [ -n "$UNITY_EMAIL" ] && [ -n "$UNITY_PASSWORD" ]; then
+            echo "available=true" >> "$GITHUB_OUTPUT"
+            echo "Unity lisans secret'ları tanımlı."
+          else
+            echo "available=false" >> "$GITHUB_OUTPUT"
+            echo "::warning title=Unity lisansı yok::UNITY_LICENSE (veya UNITY_SERIAL), UNITY_EMAIL ve UNITY_PASSWORD secret'ları bu depoda tanımlı değil. Unity testleri ve APK build atlandı."
+          fi
+
+  unity-tests:
+    name: Unity testleri (EditMode + PlayMode duman testi)
+    needs: [license, core-tests]
+    if: needs.license.outputs.available == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+      checks: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: Library
+          key: Library-test-${{ hashFiles('Packages/manifest.json', 'ProjectSettings/ProjectVersion.txt') }}
+          restore-keys: Library-test-
+      - uses: game-ci/unity-test-runner@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+        with:
+          testMode: all
+          customImage: unityci/editor:ubuntu-6000.3.29f1-base-4
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: unity-test-results
+          path: artifacts
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ekran-goruntuleri
+          path: artifacts/screens
+          if-no-files-found: ignore
+      - name: Ekran görüntülerini ci-ekran dalına koy (telefondan/Claude'dan bakmak için)
+        if: always() && hashFiles('artifacts/screens/*') != ''
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          rm -rf /tmp/ekran && mkdir -p /tmp/ekran
+          cp -r artifacts/screens/. /tmp/ekran/
+          cp artifacts/*.xml /tmp/ekran/ 2>/dev/null || true
+          cd /tmp/ekran
+          git init -q
+          git config user.name "ci"
+          git config user.email "ci@users.noreply.github.com"
+          git checkout -q -b ci-ekran
+          git add -A
+          git commit -q -m "Ekran görüntüleri ${GITHUB_SHA} (${GITHUB_REF_NAME})"
+          git push -q -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" ci-ekran
+
+  android-build:
+    name: Android APK
+    needs: [license, core-tests, project-check]
+    if: needs.license.outputs.available == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: write
+    steps:
+      - name: Disk alanı aç (Android build büyük)
+        uses: jlumbroso/free-disk-space@v1.3.1
+        with:
+          tool-cache: false
+          android: true
+          dotnet: true
+          haskell: true
+          large-packages: false
+          docker-images: false
+          swap-storage: true
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: Library
+          key: Library-Android-${{ hashFiles('Packages/manifest.json', 'ProjectSettings/ProjectVersion.txt') }}
+          restore-keys: Library-Android-
+      - name: Sürüm kodu
+        id: ver
+        run: |
+          echo "code=$((100 + GITHUB_RUN_NUMBER))" >> "$GITHUB_OUTPUT"
+          echo "name=0.1.${GITHUB_RUN_NUMBER}" >> "$GITHUB_OUTPUT"
+      - uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+        with:
+          targetPlatform: Android
+          customImage: unityci/editor:ubuntu-6000.3.29f1-android-4
+          buildName: TaxiEmpire
+          buildMethod: TaxiEmpire.EditorTools.BuildScript.BuildAndroid
+          androidExportType: androidPackage
+          androidVersionCode: ${{ steps.ver.outputs.code }}
+          versioning: Custom
+          version: ${{ steps.ver.outputs.name }}
+          allowDirtyBuild: true
+      - name: APK'yı bul
+        id: apk
+        run: |
+          f=$(find build -name "*.apk" | head -n 1)
+          echo "path=$f" >> "$GITHUB_OUTPUT"
+          ls -la build/Android || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TaxiEmpire-Android
+          path: build/Android
+          if-no-files-found: error
+          retention-days: 30
+      - name: Telefondan kolay indirme için "son-surum" Release'ine yükle
+        if: github.ref == 'refs/heads/main' && steps.apk.outputs.path != ''
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: son-surum
+          name: Taxi Empire - Idle City (son sürüm)
+          body: "Otomatik build ${{ steps.ver.outputs.name }} (${{ github.sha }}). APK'yı telefona indirip kur (bilinmeyen kaynaklara izin ver)."
+          files: ${{ steps.apk.outputs.path }}
+          prerelease: true
+          make_latest: true
+
+  android-aab:
+    name: Android AAB (Google Play, elle tetiklenir)
+    needs: [license, core-tests, project-check]
+    if: needs.license.outputs.available == 'true' && github.event_name == 'workflow_dispatch' && inputs.aab
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Disk alanı aç
+        uses: jlumbroso/free-disk-space@v1.3.1
+        with:
+          tool-cache: false
+          android: true
+          dotnet: true
+          haskell: true
+          large-packages: false
+          docker-images: false
+          swap-storage: true
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: Library
+          key: Library-Android-${{ hashFiles('Packages/manifest.json', 'ProjectSettings/ProjectVersion.txt') }}
+          restore-keys: Library-Android-
+      - uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+          UNITY_SERIAL: ${{ secrets.UNITY_SERIAL }}
+        with:
+          targetPlatform: Android
+          customImage: unityci/editor:ubuntu-6000.3.29f1-android-4
+          buildName: TaxiEmpire
+          buildMethod: TaxiEmpire.EditorTools.BuildScript.BuildAndroid
+          androidExportType: androidAppBundle
+          androidKeystoreName: user.keystore
+          androidKeystoreBase64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          androidKeystorePass: ${{ secrets.ANDROID_KEYSTORE_PASS }}
+          androidKeyaliasName: ${{ secrets.ANDROID_KEYALIAS_NAME }}
+          androidKeyaliasPass: ${{ secrets.ANDROID_KEYALIAS_PASS }}
+          versioning: Custom
+          version: 0.1.${{ github.run_number }}
+          androidVersionCode: ${{ github.run_number }}
+          allowDirtyBuild: true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TaxiEmpire-AAB
+          path: build/Android
+          if-no-files-found: error
+          retention-days: 30
