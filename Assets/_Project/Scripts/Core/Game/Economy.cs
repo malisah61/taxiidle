@@ -111,7 +111,7 @@ namespace TaxiEmpire.Core
             if (o != null) f *= 1.0 + o.UpgradeLevel("engine") * Up("engine") + o.UpgradeLevel("navigation") * Up("navigation") * 0.5 + o.UpgradeLevel("tires") * Up("tires") * 0.5;
             if (d != null)
             {
-                f *= 0.88 + 0.24 * d.Speed;
+                f *= 1.0 + 0.24 * d.Speed;   // İstanbul taksicisi: yavaş şoför bile trafiğin hızında gider
                 f *= 1.0 + AbilityValue(d, "speed");
             }
             else if (v.Autonomous) f *= 0.95 + Mods["autonomy"] * 0.5 + (o != null ? o.UpgradeLevel("autopilot") * Up("autopilot") * 0.5 : 0);

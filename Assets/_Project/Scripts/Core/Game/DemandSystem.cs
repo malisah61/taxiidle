@@ -224,6 +224,12 @@ namespace TaxiEmpire.Core
             var dist = _g.City.Districts;
             // talep/arz baskısı: bekleyen yolcu / boştaki taksi
             int freeTaxis = _g.Fleet.CountSearching();
+            // ilk yolcu: oyunun ilk saniyelerinde boştaki taksinin yakınında hemen bir çağrı (oyuncu beklemesin)
+            if (_g.State.Stat("trips") == 0 && Requests.Count == 0 && freeTaxis > 0)
+            {
+                _firstCallTimer += dt;
+                if (_firstCallTimer > 2.5f) { _firstCallTimer = -20f; SpawnNearFreeTaxi(); }
+            }
             for (int i = 0; i < dist.Count && i < RatePerMinute.Length; i++)
             {
                 if (!_g.IsUnlocked(i)) { RatePerMinute[i] = 0; continue; }
@@ -254,12 +260,37 @@ namespace TaxiEmpire.Core
             }
         }
 
-        public PassengerRequest SpawnRequest(int district)
+        private float _firstCallTimer;
+
+        /// <summary>Boştaki ilk taksiye yakın (40–160 m) bir kapıdan çağrı üretir.</summary>
+        private void SpawnNearFreeTaxi()
+        {
+            Vec2 p = default;
+            bool found = false;
+            foreach (var u in _g.Fleet.Units)
+                if (u.State == TaxiState.SearchingPassenger && u.Sim != null) { p = u.Sim.Pos; found = true; break; }
+            if (!found) return;
+            int bestSpot = -1;
+            float bestScore = float.MaxValue;
+            for (int i = 0; i < _g.Map.Spots.Length; i++)
+            {
+                var sp = _g.Map.Spots[i];
+                if (!_g.IsUnlocked(sp.District) || _busySpots.Contains(i)) continue;
+                float d = Vec2.Distance(sp.Door, p);
+                float score = Math.Abs(d - 90f);
+                if (score < bestScore) { bestScore = score; bestSpot = i; }
+            }
+            if (bestSpot >= 0) SpawnRequest(_g.Map.Spots[bestSpot].District, bestSpot);
+        }
+
+        public PassengerRequest SpawnRequest(int district) { return SpawnRequest(district, -1); }
+
+        public PassengerRequest SpawnRequest(int district, int forcedSpot)
         {
             UpdateTypeWeights(district);
-            int ti = PickType();
+            int ti = forcedSpot >= 0 ? 0 : PickType();
             var type = _g.Db.PassengerTypes[ti];
-            int spot = PickSpot(district, type.Id, false, default);
+            int spot = forcedSpot >= 0 ? forcedSpot : PickSpot(district, type.Id, false, default);
             if (spot < 0) return null;
             var sp = _g.Map.Spots[spot];
             var req = new PassengerRequest

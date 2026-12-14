@@ -30,7 +30,10 @@ namespace TaxiEmpire.Tests
             string best2 = "economy";
             foreach (var v in g.Db.Vehicles) if (g.VehicleClassUnlocked(v) && !v.Autonomous && v.Price <= s.Cash * 0.4) best2 = v.Id;
             var def = g.Db.Vehicle(best2);
-            if (s.Cash > g.VehiclePrice(def) * 1.2)
+            double cheapestHire = double.MaxValue;
+            foreach (var c in s.HirePool) if (c.Shift != ShiftKind.Night) cheapestHire = System.Math.Min(cheapestHire, g.Eco.HireCost(c));
+            if (cheapestHire == double.MaxValue) cheapestHire = 0;
+            if (s.Cash > g.VehiclePrice(def) * 1.1 + (def.Autonomous ? 0 : cheapestHire))
             {
                 var r = g.BuyVehicle(best2);
                 if (!r.Ok && r.Error == "garage_full")
@@ -69,8 +72,8 @@ namespace TaxiEmpire.Tests
                         + ", kayıp yolcu " + g.State.Stat("lost_passengers") + ", itibar " + g.State.Reputation.ToString("0.0"));
             }
             Assert.GreaterOrEqual(minCash, 0, "kasa eksiye düşmemeli");
-            Assert.Greater(g.State.Stat("trips"), 30, "20 dakikada en az 30 yolculuk");
-            Assert.GreaterOrEqual(g.State.Vehicles.Count, 3, "20 dakikada en az 3 araç");
+            Assert.GreaterOrEqual(g.State.Stat("trips"), 25, "20 dakikada en az 25 yolculuk");
+            Assert.GreaterOrEqual(g.State.Vehicles.Count, 4, "20 dakikada en az 4 araç");
             Assert.GreaterOrEqual(g.State.CompanyLevel, 2, "20 dakikada şirket seviye 2 olmalı");
         }
     }

@@ -19,7 +19,7 @@
   "garageMaxLevel": 8,
   "vehiclePriceGrowth": 1.14,
   "upgradeCostGrowth": 1.55,
-  "hireCostHours": 0.5,
+  "hireCostHours": 0.3,
   "trainCostHours": 2.5,
   "promoteCostFactor": 2.0,
   "gameHourSeconds": 60,

@@ -1,7 +1,7 @@
 {
   "items": [
     {"id": "economy", "name": {"tr": "Ekonomik Taksi", "en": "Economy Taxi"}, "desc": {"tr": "Ucuz, dayanıklı, şehrin vazgeçilmezi.", "en": "Cheap, tough, the backbone of the city."},
-     "price": 1500, "maxSpeed": 11.0, "accel": 2.3, "comfort": 0.25, "capacity": 3, "fuelUse": 1.0, "maintenanceCost": 1.0, "reliability": 0.80, "fareMult": 1.0,
+     "price": 1000, "maxSpeed": 12.0, "accel": 2.3, "comfort": 0.25, "capacity": 3, "fuelUse": 1.0, "maintenanceCost": 1.0, "reliability": 0.80, "fareMult": 1.0,
      "rarity": "common", "unlockLevel": 1, "model": "hatch", "length": 4.0, "paint": "F6C21C"},
     {"id": "sedan", "name": {"tr": "Standart Sedan", "en": "Standard Sedan"}, "desc": {"tr": "Daha konforlu, iş yolcularının ilk tercihi.", "en": "More comfort, a business favourite."},
      "price": 7000, "maxSpeed": 12.0, "accel": 2.4, "comfort": 0.45, "capacity": 4, "fuelUse": 0.95, "maintenanceCost": 1.1, "reliability": 0.85, "fareMult": 1.15,
