@@ -39,6 +39,20 @@ namespace TaxiEmpire.Tests
 
         public static CityMap GridMap() => CityMapBuilder.CreateGrid(10, 6, 46f, 5, Istanbul);
 
+        private static byte[] _istanbulBytes;
+
+        /// <summary>Python baker'ın ürettiği gerçek İstanbul haritası (Resources/TaxiEmpire/Meshes/city_istanbul.bytes).</summary>
+        public static CityMap IstanbulMap()
+        {
+            if (_istanbulBytes == null)
+            {
+                var path = DataPath("city_istanbul", ".bytes", "Meshes");
+                if (path == null) throw new FileNotFoundException("city_istanbul.bytes bulunamadı");
+                _istanbulBytes = File.ReadAllBytes(path);
+            }
+            return CityMap.Read(_istanbulBytes);
+        }
+
         public static GameSession NewSession(FakeTime time = null, GameState state = null)
         {
             return new GameSession(Db(), GridMap(), state, time ?? new FakeTime());
