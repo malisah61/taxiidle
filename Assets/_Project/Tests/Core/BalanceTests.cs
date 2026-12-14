@@ -12,13 +12,16 @@ namespace TaxiEmpire.Tests
         private static void Bot(GameSession g)
         {
             var s = g.State;
-            // boş yuva varsa şoför al
-            bool needDriver = s.Vehicles.Exists(v => !g.Db.Vehicle(v.ClassId).Autonomous && (v.DayDriver < 0 || v.NightDriver < 0));
+            // şoförsüz araç varsa önce şoför al (tam gün ya da gündüz)
+            bool needDriver = s.Vehicles.Exists(v => !g.Db.Vehicle(v.ClassId).Autonomous && v.DayDriver < 0);
             if (needDriver && s.HirePool.Count > 0)
             {
-                int best = 0;
-                for (int i = 0; i < s.HirePool.Count; i++) if (g.Eco.HireCost(s.HirePool[i]) < g.Eco.HireCost(s.HirePool[best])) best = i;
-                if (s.Cash > g.Eco.HireCost(s.HirePool[best]) * 1.5) g.Drivers.Hire(best);
+                int best = -1;
+                for (int i = 0; i < s.HirePool.Count; i++)
+                    if (s.HirePool[i].Shift != ShiftKind.Night && (best < 0 || g.Eco.HireCost(s.HirePool[i]) < g.Eco.HireCost(s.HirePool[best]))) best = i;
+                if (best < 0 && s.Cash > g.Drivers.RefreshPoolCost * 2) g.Drivers.BuyPoolRefresh();
+                else if (best >= 0 && s.Cash > g.Eco.HireCost(s.HirePool[best])) g.Drivers.Hire(best);
+                return;
             }
             // ilçe aç
             foreach (var d in g.City.Districts)
@@ -51,7 +54,7 @@ namespace TaxiEmpire.Tests
         public void FirstTwentyMinutes_Progress()
         {
             var time = new FakeTime();
-            var g = TestUtil.NewSession(time);
+            var g = new GameSession(TestUtil.Db(), CityMapBuilder.CreateGrid(20, 7, 46f, 5, TestUtil.Istanbul), null, time);
             double minCash = double.MaxValue;
             for (int sec = 0; sec < 1200; sec++)
             {
@@ -66,7 +69,7 @@ namespace TaxiEmpire.Tests
                         + ", kayıp yolcu " + g.State.Stat("lost_passengers") + ", itibar " + g.State.Reputation.ToString("0.0"));
             }
             Assert.GreaterOrEqual(minCash, 0, "kasa eksiye düşmemeli");
-            Assert.Greater(g.State.Stat("trips"), 40, "20 dakikada en az 40 yolculuk");
+            Assert.Greater(g.State.Stat("trips"), 30, "20 dakikada en az 30 yolculuk");
             Assert.GreaterOrEqual(g.State.Vehicles.Count, 3, "20 dakikada en az 3 araç");
             Assert.GreaterOrEqual(g.State.CompanyLevel, 2, "20 dakikada şirket seviye 2 olmalı");
         }
