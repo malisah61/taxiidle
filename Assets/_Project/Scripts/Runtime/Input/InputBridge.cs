@@ -31,6 +31,7 @@ namespace TaxiEmpire
         private static readonly Dictionary<int, bool> OverUiAtStart = new Dictionary<int, bool>();
         private static readonly List<RaycastResult> RaycastBuffer = new List<RaycastResult>(16);
         private static PointerEventData _ped;
+        private static EventSystem _pedEs;
         private static int _frame = -1;
         private static bool _enabled;
 
@@ -56,7 +57,7 @@ namespace TaxiEmpire
         {
             var es = EventSystem.current;
             if (es == null) return false;
-            if (_ped == null || _ped.eventSystem != es) _ped = new PointerEventData(es);
+            if (_ped == null || _pedEs != es) { _ped = new PointerEventData(es); _pedEs = es; }
             _ped.position = screenPos;
             RaycastBuffer.Clear();
             es.RaycastAll(_ped, RaycastBuffer);
