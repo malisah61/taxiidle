@@ -192,6 +192,12 @@ namespace TaxiEmpire.Core
                     if (asDestination && Vec2.SqrDistance(sp.Door, avoid) < 70f * 70f) continue;
                     double w = sp.Weight * SpotAffinity(sp.Kind, typeId, night);
                     if (asDestination && typeId == "emergency" && sp.Kind == SpotKind.Hospital) w *= 20;
+                    if (asDestination)
+                    {
+                        // kısa yolculuklar daha sık (idle temposu): uzaklıkla azalan ağırlık, uzun yolculuk yine mümkün
+                        double dk = Vec2.Distance(sp.Door, avoid) / DestinationFalloff;
+                        w /= 1.0 + dk * dk;
+                    }
                     if (pass == 0) total += w;
                     else { x -= w; if (x <= 0) return si; }
                 }
@@ -216,6 +222,9 @@ namespace TaxiEmpire.Core
             }
             return from;
         }
+
+        /// <summary>Varış noktası seçiminde uzaklık ölçeği (m).</summary>
+        public const double DestinationFalloff = 260.0;
 
         public int MaxWaitingPerDistrict => 4 + _g.State.Vehicles.Count / 2;
 

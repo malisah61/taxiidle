@@ -42,7 +42,7 @@
   "dropoffSeconds": 2.0,
   "refuelSeconds": 6,
   "serviceSeconds": 10,
-  "demandPerMinute": 3.2,
+  "demandPerMinute": 3.6,
   "marketingCostMinutes": 4,
   "marketingBoost": 0.5,
   "marketingSeconds": 180,
